@@ -1,0 +1,131 @@
+@model MyWebStore.Models.ViewModel.BuchungViewModel
+
+@{
+    // Retrieve room and selected equipment passed via ViewBag
+    var room = ViewBag.Raum as MyWebStore.Models.Entities.Raum;
+    var equipment = ViewBag.Ausstattungen as List<MyWebStore.Models.Entities.Ausstattungsvariante>;
+}
+
+<!-- 
+    Booking creation page.
+    Displays room details, selected equipment, and a form for customer data.
+-->
+
+<h2>Create Booking</h2>
+
+<hr />
+
+<!-- ============================
+     ROOM DETAILS SECTION
+     ============================ -->
+<h4>Room Details</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Room</th>
+        <td>Room-@room.Id</td>
+    </tr>
+    <tr>
+        <th>Capacity</th>
+        <td>@room.PersonenKapazitaet</td>
+    </tr>
+    <tr>
+        <th>Size</th>
+        <td>@room.Groesse m²</td>
+    </tr>
+    <tr>
+        <th>Price (Half Day)</th>
+        <td>@room.Halbtagpreis €</td>
+    </tr>
+</table>
+
+<!-- ============================
+     SELECTED EQUIPMENT SECTION
+     ============================ -->
+@if (equipment != null && equipment.Any())
+{
+    <h4>Selected Equipment</h4>
+
+    <ul class="list-group mb-3">
+        @foreach (var item in equipment)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@item.Name</span>
+                <strong>@item.Preis €</strong>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No additional equipment selected.</p>
+}
+
+<hr />
+
+<!-- ============================
+     CUSTOMER DATA FORM
+     ============================ -->
+<h4>Customer Information</h4>
+
+<!-- 
+    The form posts to Buchungen/Create (POST).
+    It includes hidden fields for RoomId and selected equipment IDs.
+-->
+<form asp-controller="Buchungen" asp-action="Create" method="post">
+
+    <!-- Hidden room ID -->
+    <input type="hidden" asp-for="RaumId" />
+
+    <!-- Hidden equipment IDs -->
+    @foreach (var id in Model.AusstattungsIds)
+    {
+        <input type="hidden" name="AusstattungsIds" value="@id" />
+    }
+
+    <!-- First Name -->
+    <div class="form-group mb-3">
+        <label>First Name</label>
+        <input asp-for="KundenVorname" class="form-control" />
+        <span asp-validation-for="KundenVorname" class="text-danger"></span>
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-group mb-3">
+        <label>Last Name</label>
+        <input asp-for="KundenNachname" class="form-control" />
+        <span asp-validation-for="KundenNachname" class="text-danger"></span>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <!-- Booking Date -->
+    <div class="form-group mb-3">
+        <label>Date</label>
+        <input asp-for="Datum" type="date" class="form-control" />
+        <span asp-validation-for="Datum" class="text-danger"></span>
+    </div>
+
+    <!-- Time Slot -->
+    <div class="form-group mb-3">
+        <label>Time</label>
+        <select asp-for="IsVormittag" class="form-control">
+            <option value="true">Morning</option>
+            <option value="false">Afternoon</option>
+        </select>
+    </div>
+
+    <!-- Submit + Cancel -->
+    <button type="submit" class="btn btn-success">Complete Booking</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+
+<!-- Validation scripts -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

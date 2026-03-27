@@ -1,0 +1,29 @@
+Lap Vorbereitung
+
+Zeitschätung:
+
+\*\*PLANEN \& VORBEREITUNG\*\*
+
+Aufgabenanalyse und Planung: 30 Minuten
+
+ER-Diagramm und Datenmodell: 30 Minuten
+
+Projekt-Setup (VS Code, .NET, MVC, Pakete): 40 Minuten
+
+
+\*\*IMPLEMENTIERUNG\*\*
+
+
+Datenbankmodelle erstellen, Migration, Seed-Daten: 1 Stunde
+
+Hauptseite mit alle Raum Liste + Details + Editierbar 1,5 Stunde
+
+Ausstattungsvarianten Liste + Edit + Create 1 Stunde
+
+Buchung der Räume + Buchungsbestätigung     1,5 Stunde
+
+Dokumentation während der Entwicklung       ---
+
+Ekstra Report Seiten(abhängig von der verbleibende Zeit)
+
+Pufferzeit für unerwartete Probleme : 20 Minuten

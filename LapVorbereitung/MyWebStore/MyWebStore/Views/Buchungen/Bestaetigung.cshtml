@@ -1,0 +1,20 @@
+@*
+    This view displays a confirmation message after a successful booking.
+    All displayed values are passed through TempData from the POST Create action.
+*@
+
+<h2>Booking Successful!</h2>
+
+<!-- Display the selected booking date -->
+<p><strong>Date:</strong> @TempData["Datum"]</p>
+
+<!-- Display the selected time slot (morning/afternoon) -->
+<p><strong>Time:</strong> @TempData["Zeit"]</p>
+
+<!-- Display the total calculated price -->
+<p><strong>Total Price:</strong> @TempData["Preis"] €</p>
+
+<!-- Button to return to the main overview page -->
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+    Back to Overview
+</a>

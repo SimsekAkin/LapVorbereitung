@@ -1,0 +1,136 @@
+@model MyWebStore.Models.DetailViewModel
+
+<!-- 
+    Displays detailed information about a selected room (Raum),
+    including its properties, available equipment variants,
+    and options to edit, delete, or proceed to booking.
+-->
+
+<h2>
+    Room Details
+    <!-- Button to create a new room -->
+    <a asp-action="Create" asp-route-type="Raum" class="btn btn-success btn-lg ms-3" title="Add new room">+</a>
+</h2>
+
+<br />
+
+<!-- Success message from TempData (e.g., after update or delete) -->
+@if (TempData["Message"] != null)
+{
+    <div id="messageBox" class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+<br />
+
+<div class="mb-3">
+    <!-- Edit the current room -->
+    <a asp-action="Edit" asp-route-type="Raum" asp-route-id="@Model.raum.Id" class="btn btn-warning">Edit</a>
+
+    <!-- Delete the current room (confirmation handled via JS) -->
+    <form id="deleteForm" asp-action="DeleteRaum" asp-route-id="@Model.raum.Id" method="post" style="display:inline;">
+        <button type="button" class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+    </form>
+
+    <!-- Back to room list -->
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</div>
+
+<!-- Room information table -->
+<table class="table table-bordered">
+    <tr><th>Room Name</th><td>Room-@Model.raum.Id</td></tr>
+    <tr><th>Capacity</th><td>@Model.raum.PersonenKapazitaet</td></tr>
+    <tr><th>Price (Half Day)</th><td>@Model.raum.Halbtagpreis €</td></tr>
+    <tr><th>Size</th><td>@Model.raum.Groesse m²</td></tr>
+    <tr><th>Default Seating</th><td>@Model.raum.Standardbestuhlung</td></tr>
+    <tr><th>Default Equipment</th><td>@Model.raum.Standardausstattung</td></tr>
+</table>
+
+<hr />
+
+<h4>
+    Equipment Variants
+    <!-- Add new equipment variant -->
+    <a asp-action="Create" asp-route-type="Ausstattung" class="btn btn-success btn-sm ms-2">+</a>
+</h4>
+
+<br />
+
+<!-- List of all equipment variants -->
+<div class="list-group mb-3">
+
+    @foreach (var a in Model.ausstattungsvarianten)
+    {
+        <div class="list-group-item">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <!-- 
+                        Checkbox for selecting equipment for booking.
+                        The "form" attribute links this input to the StartBuchung form below,
+                        even though it is not physically inside that form.
+                    -->
+                    <input form="startBuchungForm"
+                           type="checkbox"
+                           name="SelectedAusstattungIds"
+                           value="@a.Id"
+                           class="form-check-input me-2" />
+
+                    @a.Name (@a.Preis €)
+                </div>
+
+                <div>
+                    <!-- Edit equipment variant -->
+                    <a asp-action="Edit"
+                       asp-route-type="Ausstattung"
+                       asp-route-id="@a.Id"
+                       asp-route-parentRaumId="@Model.raum.Id"
+                       class="btn btn-sm btn-outline-warning me-2">
+                        Edit
+                    </a>
+
+                    <!-- 
+                        Delete equipment variant.
+                        This form is intentionally separate to avoid nested form issues.
+                    -->
+                    <form asp-action="DeleteAusstattung"
+                          asp-route-id="@a.Id"
+                          method="post"
+                          style="display:inline;">
+                        <button type="submit"
+                                class="btn btn-sm btn-outline-danger"
+                                onclick="return confirm('Delete this item?')">
+                            Delete
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<!-- 
+    Main booking form.
+    The checkboxes above are linked to this form using form="startBuchungForm".
+-->
+<form id="startBuchungForm" asp-controller="Buchungen" asp-action="StartBuchung" method="post">
+    <!-- Hidden field to pass the room ID to the booking controller -->
+    <input type="hidden" name="raumId" value="@Model.raum.Id" />
+
+    <!-- Button to proceed to the booking page -->
+    <button type="submit" class="btn btn-success mt-3">Proceed to Booking</button>
+</form>
+
+<script>
+    // Confirmation dialog for deleting a room
+    function confirmDelete() {
+        if (confirm("Do you really want to delete this room?")) {
+            document.getElementById("deleteForm").submit();
+        }
+    }
+</script>

@@ -1,0 +1,60 @@
+﻿@model IEnumerable<MyWebStore.Models.Entities.Raum>
+
+@{
+    // Page title for the browser and layout
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- 
+    Main overview page displaying all available rooms.
+    Users can view basic room information and navigate to the details page.
+-->
+
+<h2>Room Overview</h2>
+
+<!-- Display success messages (e.g., after editing or deleting a room) -->
+@if (TempData["Message"] != null)
+{
+    <div id="messageBox" class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+<br />
+<br />
+
+<!-- ============================
+     ROOMS TABLE
+     ============================ -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Room Name</th>
+            <th>Capacity</th>
+            <th>Price (Half Day)</th>
+            <th></th> <!-- Column for the Details button -->
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (Raum? raum in Model)
+        {
+            <tr>
+                <!-- Display room information -->
+                <td>Room-@raum.Id</td>
+                <td>@raum.PersonenKapazitaet</td>
+                <td>@raum.Halbtagpreis €</td>
+
+                <!-- Button linking to the room details page -->
+                <td>
+                    <a asp-controller="Home"
+                       asp-action="Details"
+                       asp-route-id="@raum.Id"
+                       class="btn btn-primary btn-sm">
+                        Details
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

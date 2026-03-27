@@ -1,0 +1,95 @@
+@model MyWebStore.Models.EditViewModel
+
+<!-- 
+    Edit page for both entity types:
+    - Room (Raum)
+    - Equipment variant (Ausstattung)
+
+    The form dynamically displays the correct fields based on Model.EntityType.
+-->
+
+<h2>Edit @Model.EntityType</h2>
+
+<form asp-action="Edit" method="post">
+
+    <!-- Hidden fields to preserve context -->
+    <input type="hidden" asp-for="EntityType" />
+    <input type="hidden" asp-for="ParentRaumId" />
+
+    <!-- ============================================
+         ROOM EDIT SECTION
+         ============================================ -->
+    @if (Model.EntityType == "Raum")
+    {
+        <!-- Hidden ID field -->
+        <input type="hidden" asp-for="Raum.Id" />
+
+        <div class="form-group mb-2">
+            <label>Room Name</label>
+            <!-- Room ID is used as the display name and cannot be changed -->
+            <input asp-for="Raum.Id" class="form-control" readonly />
+        </div>
+
+        <div class="form-group mb-2">
+            <label>Capacity</label>
+            <input asp-for="Raum.PersonenKapazitaet" class="form-control" />
+        </div>
+
+        <div class="form-group mb-2">
+            <label>Size (m²)</label>
+            <input asp-for="Raum.Groesse" class="form-control" />
+        </div>
+
+        <div class="form-group mb-2">
+            <label>Default Seating</label>
+            <input asp-for="Raum.Standardbestuhlung" class="form-control" />
+        </div>
+
+        <div class="form-group mb-2">
+            <label>Default Equipment</label>
+            <input asp-for="Raum.Standardausstattung" class="form-control" />
+        </div>
+
+        <div class="form-group mb-2">
+            <label>Half-Day Price (€)</label>
+            <input asp-for="Raum.Halbtagpreis" class="form-control" />
+        </div>
+    }
+
+    <!-- ============================================
+         EQUIPMENT EDIT SECTION
+         ============================================ -->
+    @if (Model.EntityType == "Ausstattung")
+    {
+        <!-- Hidden ID field -->
+        <input type="hidden" asp-for="Ausstattung.Id" />
+
+        <div class="form-group mb-2">
+            <label>Name</label>
+            <input asp-for="Ausstattung.Name" class="form-control" />
+        </div>
+
+        <div class="form-group mb-2">
+            <label>Price (€)</label>
+            <input asp-for="Ausstattung.Preis" class="form-control" />
+        </div>
+    }
+
+    <!-- ============================================
+         ACTION BUTTONS
+         ============================================ -->
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+
+    @* Cancel button depends on entity type *@
+    @if (Model.EntityType == "Raum")
+    {
+        <!-- Return to room list -->
+        <a asp-action="Index" class="btn btn-secondary mt-3">Cancel</a>
+    }
+    else if (Model.EntityType == "Ausstattung")
+    {
+        <!-- Return to the parent room details page -->
+        <a asp-action="Details" asp-route-id="@Model.ParentRaumId" class="btn btn-secondary mt-3">Cancel</a>
+    }
+
+</form>

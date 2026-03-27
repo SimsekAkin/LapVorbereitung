@@ -1,0 +1,140 @@
+@model MyWebStore.Models.ViewModel.BuchungViewModel
+
+@{
+    ViewData["Title"] = "Statistics";
+}
+
+@*<div class="container py-4">
+    <h1 class="mb-4">Statistics</h1>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Top 5 Best-Selling Products</div>
+                <div class="card-body p-0">
+                    @if (Model.TopSellingProducts.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table mb-0 align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th class="text-end">Sold Qty</th>
+                                        <th class="text-end">Orders</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.TopSellingProducts)
+                                    {
+                                        <tr>
+                                            <td>@item.ProductName</td>
+                                            <td class="text-end">@item.TotalSoldQuantity</td>
+                                            <td class="text-end">@item.OrderCount</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="p-3 text-muted">No sales data found.</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Top 5 Least-Selling Products</div>
+                <div class="card-body p-0">
+                    @if (Model.LeastSellingProducts.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table mb-0 align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th class="text-end">Sold Qty</th>
+                                        <th class="text-end">Orders</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.LeastSellingProducts)
+                                    {
+                                        <tr>
+                                            <td>@item.ProductName</td>
+                                            <td class="text-end">@item.TotalSoldQuantity</td>
+                                            <td class="text-end">@item.OrderCount</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="p-3 text-muted">No sales data found.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Orders in the Last Month</div>
+        <div class="card-body p-0">
+            @if (Model.LastMonthOrders.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th>Order Id</th>
+                                <th>Date</th>
+                                <th>User Id</th>
+                                <th class="text-end">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model.LastMonthOrders)
+                            {
+                                <tr>
+                                    <td>@order.OrderId</td>
+                                    <td>@order.OrderDate.ToLocalTime().ToString("g")</td>
+                                    <td>@order.UserId</td>
+                                    <td class="text-end">@order.Total.ToString("C")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (Model.TotalPages > 1)
+                {
+                    <div class="p-3 border-top d-flex justify-content-between align-items-center">
+                        <span class="text-muted">Page @Model.CurrentPage of @Model.TotalPages</span>
+                        <nav aria-label="Recent orders pages">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item @(Model.CurrentPage <= 1 ? "disabled" : "")">
+                                    <a class="page-link"
+                                       asp-action="Index"
+                                       asp-route-currentPage="@(Model.CurrentPage - 1)">Previous</a>
+                                </li>
+                                <li class="page-item @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")">
+                                    <a class="page-link"
+                                       asp-action="Index"
+                                       asp-route-currentPage="@(Model.CurrentPage + 1)">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="p-3 text-muted">No orders found in the last month.</div>
+            }
+        </div>
+    </div>
+</div> *@
